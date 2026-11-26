@@ -9,8 +9,20 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LINE =
-  'The meeting could have been an email, the email could have been a sentence, and the sentence could have been silence.';
+// The line is assembled from its three clauses: each one demotes the
+// previous medium to something smaller, and the last one ends in silence.
+const CLAUSES: string[] = [
+  'The meeting could have been an email',
+  'the email could have been a sentence',
+  'the sentence could have been silence.',
+];
+
+function line(): string {
+  const [first, second, third] = CLAUSES;
+  return `${first}, ${second}, and ${third}`;
+}
+
+const LINE: string = line();
 
 const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
